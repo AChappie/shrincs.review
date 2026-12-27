@@ -154,9 +154,9 @@ follow_ups:
     why: "This record shows the 9x58 struct p521_fe_mul_inner carry compares become 75/81 bf.s branches on sh-elf 13.2.0; open sibling findings cover or1k-elf-gcc and msp430 on p521_fe_impl_mul_int_unchecked, and no record names the sh-elf 9x58 lowering of that loop."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
-  - title: "Does sh-elf-gcc 13.2.0 lower 9x58 p521_fe_impl_add_int limb carries to secret branches?"
-    question: "With sh-elf-gcc 13.2.0 for SH-2A (-m2a) and SH-4 (-m4) at -O1, -O2, -O3 and -Os (VERIFY off, -DUSE_FORCE_WIDEMUL_INT128_STRUCT), does the 9x58 p521_fe_impl_add_int limb addition (field_9x58_impl.h) lower its 64-bit carries to conditional branches such as cmp/eq + bf.s or cmp/hi, and how many at each level?"
-    why: "Open sibling findings report 9x58 p521_fe_impl_add_int carries on msp430-elf-gcc and or1k-elf-gcc; the same code on sh-elf-gcc 13.2.0 9x58 is not reported, and the branch idiom differs per target (cmp/eq + bf.s vs braced CMP.W)."
+  - title: "Does sh-elf-gcc 13.2.0 lower 9x58 p521_fe_impl_sub_unchecked borrows to secret branches?"
+    question: "With sh-elf-gcc 13.2.0 for SH-2A (-m2a) and SH-4 (-m4) at -O1, -O2, -O3 and -Os (VERIFY off, -DUSE_FORCE_WIDEMUL_INT128_STRUCT), does the 9x58 p521_fe_impl_sub_unchecked (field_9x58_impl.h:296-304) lower its 64-bit subtract borrows to cmp/eq + bf.s or cmp/hi branches, and how many at each level?"
+    why: "Open sibling findings report 9x58 p521_fe_impl_sub_unchecked carries and borrows on or1k-elf-gcc 13.2.0; the same function on sh-elf-gcc 13.2.0 9x58 is not reported, and the SH branch idiom is cmp/eq + bf.s."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
 ---
