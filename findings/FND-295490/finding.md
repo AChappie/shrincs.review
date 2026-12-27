@@ -164,8 +164,8 @@ follow_ups:
     why: "Merged FND-290867 reports avr-gcc 7.3.0 calling __cmpdi2_s8 plus breq and FND-294359 reports or1k-elf-gcc 13.2.0; the installed clang-18 AVR backend is a different compiler and no record reports its lowering of the p521_scalar_is_one equality."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-scalar-group-ecmult"]
     severity_guess: low
-  - title: "Does sh-elf-gcc 13.2.0 lower p521_scalar_is_zero acc32 == 0 to a secret bf branch?"
-    question: "With sh-elf-gcc 13.2.0 -m2a and -m4 at -O1, -O2, -O3 and -Os (VERIFY off, default 21x25 backend), does p521_scalar_is_zero (p521/src/scalar_impl.h:486-494) lower the acc32 == 0 return of (uint32_t)acc | (uint32_t)(acc >> 32) to a tst plus bf branch on the accumulated limbs, or to branchless code?"
+  - title: "Does sh-elf-gcc 13.2.0 fold the p521_scalar_is_zero acc32 halves with a branchless test or a secret bf?"
+    question: "With sh-elf-gcc 13.2.0 -m2a and -m4 at -O1, -O2, -O3 and -Os (VERIFY off, default 21x25 backend), does the acc32 fold of p521_scalar_is_zero (p521/src/scalar_impl.h:486-494), (uint32_t)acc | (uint32_t)(acc >> 32) == 0, compile to a branchless test or to a tst plus conditional branch on the folded value, and how many body branches remain at each level?"
     why: "No merged record names sh-elf-gcc 13.2.0 p521_scalar_is_zero as its own target (FND-150889 is avr-gcc 14.x and clang, FND-293825 is or1k-elf-gcc 13.2.0) and the sibling p521_scalar_is_one build on this compiler branches on the accumulated OR, so the acc32 fold of the sibling helper is untested."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-scalar-group-ecmult"]
     severity_guess: low
