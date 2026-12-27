@@ -188,7 +188,7 @@ links:
     note: "AVR avr-gcc 14 lowering of p521_fe_impl_normalize and normalizes_to_zero on atmega2560; different compiler and target."
 follow_ups:
   - title: "Do 9x58 p521_fe_impl_sub2_unchecked doubled limbs branch under or1k-elf-gcc 13.2.0?"
-    question: "With -DUSE_FORCE_WIDEMUL_INT128_STRUCT choosing the 9x58 backend on 32-bit OpenRISC, or1k-elf-gcc 13.2.0 at -O1..-Os (VERIFY off) compiles the per-limb a->n[i] + c - (b->n[i] << 1) at p521/src/field_9x58_impl.h:306-314: are its low-word carries and borrows tested with l.sfltu/l.sfgtu and l.bf on the secret limbs, and how many branches at each level?"
+    question: "A one-wrapper probe on a big-endian 32-bit OpenRISC target with -DUSE_FORCE_WIDEMUL_INT128_STRUCT: at -O1, -O2 and -Os, does or1k-elf-gcc 13.2.0 emit flag compares and conditional jumps for the two 32-bit halves of the 64-bit limbs in p521_fe_impl_sub2_unchecked (p521/src/field_9x58_impl.h:306-314)? Give the branch count at each level."
     why: "A single-wrapper probe of p521_fe_impl_sub2_unchecked in this lane counts 7 conditional branches at -O1, -O2 and -Os (4 l.sfltu carry, 2 l.sfgtu borrow, 1 l.sfne latch) and 27 at -O3 on the 9x58 backend; the OpenRISC reports for this helper are or1k-elf-gcc 14.2.0 at 21x25 and other functions, so the 13.2.0 9x58 combination is not yet reported."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
