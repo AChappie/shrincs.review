@@ -65,6 +65,14 @@ or1k 9x58 literal sweep (same probe per literal):
 or1k 9x58 other helpers (same wrapper method):
   p521_fe_negate_unchecked(r, a, m): -O1 9 (l.bf 8, l.bnf 1)  -O2 9 (l.bf)  -Os 9  -O3 15 (l.bf)
   p521_fe_sub2_unchecked(r, a, b, 1): -O1 7 (l.bf 6, l.bnf 1)  -O2 7 (l.bf)  -Os 7  -O3 27 (l.bf)
+  p521_fe_normalize_weak(r): -O1/-O2/-O3/-Os 9 (l.bf)
+  p521_scalar_negate(r, a) (scalar_impl.h:523-535): -O1 8 (l.bf 5, l.bnf 3)  -O2 8 (l.bf 8)  -Os 8 (l.bf 8)  -O3 28 (l.bf)
+  p521_scalar_cond_negate(r, f) (scalar_impl.h:537-546): -O1 12 (l.bf 7, l.bnf 5)  -O2 12 (l.bf 11, l.bnf 1)  -Os 12 (l.bf 11, l.bnf 1)  -O3 31 (l.bf 30, l.bnf 1)
+  p521_scalar_half(r, a): -O1/-O2/-Os 7 (l.bf)  -O3 34 (l.bf)
+  p521_scalar_add(r, a, b): -O1 17 (l.bf 13, l.bnf 4)  -O2 17 (l.bf 16, l.bnf 1)  -Os 17 (l.bf 17)  -O3 69 (l.bf 68, l.bnf 1)
+  p521_scalar_is_zero(a): -O1/-O2/-Os 2 (l.bf)  -O3 1 (l.bf)
+The scalar probes include unmodified util.h, field_impl.h and scalar_impl.h; the wrapper
+names are wneg, wsub2, wnorm, wsa, wsh, wsn, wscn, wsz.
 
 Verbatim -O2 body, or1k-elf-gcc 13.2.0, 9x58, literal 3 (pmul3_or1k_s9x58_O2.s):
 

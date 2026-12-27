@@ -193,14 +193,14 @@ links:
     target: "FND-223755"
     note: "OpenRISC GCC p521_u64_add3 fallback carry branches; different helper."
 follow_ups:
-  - title: "Does or1k-elf-gcc 13.2.0 lower 9x58 p521_fe_impl_negate_unchecked borrows to carry branches?"
-    question: "With or1k-elf-gcc 13.2.0 on 32-bit OpenRISC and -DUSE_FORCE_WIDEMUL_INT128_STRUCT (9x58 backend, -O1..-Os, VERIFY off), do the borrows in p521_fe_impl_negate_unchecked (p521/src/field_9x58_impl.h:286-295) emit l.sfltu/l.bf branches on secret limb words in the way the literal-3 p521_fe_impl_mul_int_unchecked multiply does, and how many at each level?"
-    why: "A single-wrapper probe in this lane counts 9 branches at -O1..-Os (15 at -O3) for the negate helper; FND-285264 reports the msp430-elf-gcc 9.3.1 9x58 build of the same helper, the default 21x25 backend stays branchless, and or1k is a distinct target not yet reported for this helper."
+  - title: "Does or1k-elf-gcc 13.2.0 lower 9x58 p521_scalar_cond_negate masks to l.bf branches?"
+    question: "With or1k-elf-gcc 13.2.0 on 32-bit OpenRISC and -DUSE_FORCE_WIDEMUL_INT128_STRUCT (9x58 backend, -O1..-Os, VERIFY off), does p521_scalar_cond_negate (p521/src/scalar_impl.h:537-546) lower its flag test and conditional negation to l.sfltu/l.bf branches on secret scalar limbs, and how many at each level?"
+    why: "A single-wrapper probe in this lane counts 12 branches at -O1..-Os (31 at -O3) for this helper on the 9x58 backend; the msp430-elf-gcc 9.3.1.11 9x58 build of this helper is reported in a separate finding and or1k is a distinct target not yet compiled for it."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
-  - title: "Does or1k-elf-gcc 13.2.0 lower 9x58 p521_fe_impl_sub2_unchecked literal m=1 to borrow branches?"
-    question: "With or1k-elf-gcc 13.2.0 on 32-bit OpenRISC and -DUSE_FORCE_WIDEMUL_INT128_STRUCT at -O1..-Os, does p521_fe_impl_sub2_unchecked (p521/src/field_9x58_impl.h:306-314) with literal m=1 emit l.sfltu/l.bf branches on the secret a/b limb words, and how do the counts compare with the literal-3 p521_fe_impl_mul_int_unchecked branches?"
-    why: "A single-wrapper probe in this lane counts 7 branches at -O1..-Os (27 at -O3) for literal m=1; FND-284265 reports the msp430-elf-gcc 9.3.1 9x58 build of the same helper, and the helper is called at group_impl.h:493 on secret coordinates."
+  - title: "Does or1k-elf-gcc 13.2.0 lower 9x58 p521_scalar_negate null-masks to l.bf branches?"
+    question: "With or1k-elf-gcc 13.2.0 on 32-bit OpenRISC and -DUSE_FORCE_WIDEMUL_INT128_STRUCT at -O1..-Os, does p521_scalar_negate (p521/src/scalar_impl.h:523-535) emit l.sfltu/l.bf branches on secret scalar limbs when it subtracts a from n and masks zero, and how many at each level?"
+    why: "A single-wrapper probe in this lane counts 8 branches at -O1..-Os (28 at -O3) for this helper on the 9x58 backend; FND-278794 reports the msp430-elf-gcc 9.3.1 9x58 build of p521_scalar_negate and or1k is a distinct target not yet reported."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
 ---
