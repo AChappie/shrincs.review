@@ -214,13 +214,10 @@ links:
   - type: "cites"
     target: "FND-289397"
     note: "or1k-elf-gcc 13.2.0 lowers p521_scalar_cond_negate to 12 branches at -O1/-O2/-Os and 31 at -O3; different compiler and target."
-  - type: "cites"
-    target: "FND-289979"
-    note: "avr-gcc 7.3.0 on p521_scalar_negate (the inlined helper here); different function, cited as the sibling of the same zero test."
 follow_ups:
-  - title: "Does sh-elf-gcc 13.2.0 lower the p521_scalar_cond_negate returned sign to a branch?"
-    question: "With sh-elf-gcc 13.2.0 for SH-2A (-m2a) and SH-4 (-m4) at -O1, -O2, -O3 and -Os (VERIFY off), which conditional branches does p521_scalar_cond_negate (p521/src/scalar_impl.h:537-544) emit on the returned sign 2 * (flag == 0) - 1 and at which levels, and does the zero test stay branchless?"
-    why: "A one-wrapper probe in this lane counts 5 branches at -m2a and 4 at -m4 at -O2, all dt/bf.s loop latches plus a tst r1,r1; bf.s on the returned sign, and 2/1 at -O3; FND-289397 covers or1k-elf-gcc 13.2.0, FND-174320 avr-gcc 14.2.0, FND-280750 msp430-elf-gcc 9.3.1.11 and FND-119695 gcc x86-64, so sh-elf-gcc 13.2.0 is not reported."
+  - title: "Does or1k-elf-gcc 13.2.0 lower the 9x58 p521_fe_impl_add limb carries to l.bf branches?"
+    question: "With or1k-elf-gcc 13.2.0 for 32-bit OpenRISC at -O1, -O2, -O3 and -Os (VERIFY off, -DUSE_FORCE_WIDEMUL_INT128_STRUCT), does the nine-limb p521_fe_impl_add (p521/src/field_9x58_impl.h:324-329) emit l.sfltu/l.sfgtu + l.bf carry branches on the added limbs, and how many at each level?"
+    why: "A one-wrapper probe of p521_fe_impl_add in this lane counts 2 branches at -O1/-O2/-Os and 9 at -O3; FND-283897 covers msp430-elf-gcc 9.3.1.11 (5 JLO carry branches) and FND-285427 the msp430 add_int, so the OpenRISC 13.2.0 lowering of the 9x58 add carries is not reported."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-scalar-group-ecmult"]
     severity_guess: low
   - title: "Is the carry or flag path of p521_scalar_cadd_bit branchy on avr-gcc 7.3.0?"
