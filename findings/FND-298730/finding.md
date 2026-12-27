@@ -211,7 +211,7 @@ links:
     target: "GRV-115626"
     note: "Merged null result recording p521_modinv64_update_de_62 and update_fg_62 branchless on x86-64 GCC 15.2 and Clang 21.1; this record reports the AVR target it did not include."
 follow_ups:
-  - title: "Does clang 22.1.8 --target=avr lower the 9x58 p521_modinv64 i128_accum_mul carry to branches?"
+  - title: "Does clang 22.1.8 --target=avr branch on the signed i128_accum_mul carry in modinv64 update_de_62?"
     question: "With clang 22.1.8 --target=avr -mmcu=atmega2560 and -mmcu=atmega328p at -O1, -O2, -O3, -Os and -Oz, with -DUSE_FORCE_WIDEMUL_INT128_STRUCT (9x58) and VERIFY off, does secp256k1_i128_accum_mul (src/int128_struct_impl.h:123-127) lower its r->lo < lo carry test to a brlo in p521_modinv64_update_de_62 (p521/src/modinv64_impl.h:363-418) and p521_modinv64_update_fg_62 (462-488) as clang 18.1.3 does (10 and 6 branches), or does clang 22 compute it branchlessly?"
     why: "No record reports the INT128_STRUCT i128_accum_mul carry inside p521_modinv64 on clang 22 AVR; clang 22 AVR is not installed on this host, and the clang-18 result does not speak for later codegen."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-scalar-group-ecmult"]
