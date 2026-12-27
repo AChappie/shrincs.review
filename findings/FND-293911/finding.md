@@ -203,9 +203,9 @@ links:
     target: "GRV-073413"
     note: "Answers the source-level question (bitwise | and &, no short-circuit branch in the C expression) and leaves codegen uninspected; this record reports the compiler-emitted l.sfeq+l.bf lowering."
 follow_ups:
-  - title: "Does or1k-elf-gcc 13.2.0 lower the 21x25 p521_fe_impl_is_zero OR-accumulator equality to a secret l.bf branch?"
-    question: "With or1k-elf-gcc 13.2.0 default flags at -O1, -O2, -O3 and -Os (VERIFY off), does the 21x25 p521_fe_impl_is_zero (field_21x25_impl.h:146-151) lower its 21-limb OR accumulation compare acc == 0 to a secret l.sfeq+l.bf branch, and does -mcmov replace it with l.cmov?"
-    why: "This finding covers the normalizes_to_zero zero-check; the sibling limb-OR zero test lives in the same 21x25 header. The probe shows 2 body branches at every level (1 loop latch l.sfne + 1 secret l.sfeq on acc == 0) and -mcmov 1 latch + 1 l.cmov. Merged FND-290713 is the 9x58 is_zero finding and notes the 21x25 count only as a control. duplicate_check on the title is false (nearest LEAD-auto-FND-147807-1 0.47)."
+  - title: "Does avr-gcc 7.3.0 on atmega328p lower the 21x25 p521_fe_impl_normalizes_to_zero equality tests to secret breq branches?"
+    question: "With avr-gcc 7.3.0 -mmcu=atmega328p at -O1, -O2, -O3 and -Os (VERIFY off), does the 21x25 p521_fe_impl_normalizes_to_zero (field_21x25_impl.h:111-131) lower the three line 126 equality terms (z0 == 0, z1 == P521_FE_M, t[20] == P521_FE_TOPM) to secret breq/brne branches, or are the branches only the carry or loop helper code?"
+    why: "Merged GRV-158336 and FND-174314 record 21x25 normalizes_to_zero branches for avr-gcc 14.2 on atmega2560, and FND-275032 is avr-gcc 7.3.0 21x25 normalize line 56; no record tests the zero test for the installed avr-gcc 7.3.0 on atmega328p. A quick -O2 body check shows cp/cpc + breq/brne codegen. duplicate_check on the title is false (nearest FND-174314 0.45)."
     targets: ["IMP-ext-libsecp521r1", "COD-ext-libsecp521r1-field-safegcd"]
     severity_guess: low
   - title: "Does the secret l.bf survive inlining of p521_fe_normalizes_to_zero into 21x25 p521_gej_impl_add_ge on or1k 13.2.0?"
