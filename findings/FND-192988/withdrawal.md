@@ -2,7 +2,7 @@
 id: "FND-192988"
 reason_code: "wrong-assumption"
 authors: [299872886]
-created: "2026-12-27"
+created: "2026-12-28"
 note: "Row 17 indicator 191 gives leaf_depth 64 valid=true, so no-depth-64 claim is false; residual no depths 31-33 already covered by FND-187264 and FND-187235."
 ---
 
